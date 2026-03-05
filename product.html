@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Lifestyle - Product Details</title>
+  <link rel="stylesheet" href="./assets/css/style-prefix.css">
+  <style>
+    /* Dark Mode Support for Product Page */
+    [data-theme="dark"] {
+      --white: hsl(0, 0%, 10%);
+      --cultured: hsl(0, 0%, 15%);
+      --eerie-black: hsl(0, 0%, 90%);
+      --onyx: hsl(0, 0%, 80%);
+      --sonic-silver: hsl(0, 0%, 70%);
+      --davys-gray: hsl(0, 0%, 65%);
+    }
+    body { background-color: var(--white); color: var(--onyx); transition: 0.3s; }
+
+    /* Header & Back Button */
+    .header-main { padding: 20px; border-bottom: 1px solid var(--cultured); display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto; }
+    .back-btn { display: inline-block; padding: 10px 20px; color: var(--eerie-black); border: 1px solid var(--cultured); border-radius: 8px; font-weight: 600; transition: 0.3s; }
+    .back-btn:hover { background: var(--eerie-black); color: var(--white); }
+
+    /* Product Specific Styles */
+    .product-details-container { max-width: 1200px; margin: 50px auto; padding: 20px; display: flex; gap: 50px; flex-wrap: wrap; }
+    .product-img-wrapper { flex: 1; min-width: 300px; background: var(--cultured); border-radius: 15px; padding: 30px; text-align: center; }
+    .product-img-wrapper img { max-width: 100%; border-radius: 10px; margin: auto; max-height: 500px; object-fit: contain; }
+    .product-info { flex: 1.2; min-width: 300px; display: flex; flex-direction: column; justify-content: flex-start; }
+    .product-title { font-size: 2.5rem; color: var(--eerie-black); margin-bottom: 10px; font-weight: 700; line-height: 1.2; }
+    .product-price { font-size: 2rem; color: var(--salmon-pink); font-weight: bold; margin-bottom: 15px; }
+    
+    .stock-badge { display: inline-block; background: var(--ocean-green); color: white; padding: 5px 12px; border-radius: 5px; font-size: 0.9rem; font-weight: bold; margin-bottom: 20px; width: max-content; }
+    .out-of-stock { background: var(--bittersweet); }
+    
+    .product-desc { color: var(--sonic-silver); line-height: 1.8; margin-bottom: 30px; font-size: 1.1rem; border-top: 1px solid var(--cultured); padding-top: 20px; }
+    
+    .buy-btn { background: var(--eerie-black); color: var(--white); padding: 15px 40px; font-size: 1.2rem; border-radius: 8px; font-weight: bold; transition: 0.3s; width: max-content; }
+    .buy-btn:hover { background: var(--salmon-pink); }
+    
+    /* Interactive Payment Gateway Mockup */
+    .payment-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 100; justify-content: center; align-items: center; }
+    .payment-content { background: var(--white); padding: 30px; border-radius: 15px; width: 450px; max-width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .payment-content h3 { color: var(--eerie-black); margin-bottom: 20px; text-align: center; font-size: 1.5rem; border-bottom: 1px solid var(--cultured); padding-bottom: 10px;}
+    
+    .payment-tabs { display: flex; border-bottom: 2px solid var(--cultured); margin-bottom: 20px; }
+    .pay-tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; color: var(--sonic-silver); font-weight: 600; transition: 0.3s; }
+    .pay-tab.active { color: var(--salmon-pink); border-bottom: 2px solid var(--salmon-pink); margin-bottom: -2px; }
+    
+    .payment-form-group { margin-bottom: 15px; }
+    .payment-form-group label { display: block; font-size: 0.9rem; color: var(--onyx); margin-bottom: 5px; font-weight: 500; }
+    .payment-input { width: 100%; padding: 12px; border: 1px solid var(--cultured); border-radius: 8px; background: transparent; color: var(--onyx); font-size: 1rem; }
+    
+    .payment-actions { display: flex; gap: 15px; margin-top: 25px; }
+    .payment-actions button { flex: 1; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 1rem; transition: 0.3s; }
+    .btn-confirm { background: var(--salmon-pink); color: white; }
+    .btn-confirm:hover { background: var(--eerie-black); }
+    .btn-cancel { background: transparent; border: 1px solid var(--sonic-silver); color: var(--sonic-silver); }
+    .btn-cancel:hover { background: var(--cultured); color: var(--eerie-black); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-main">
+      <a href="index.html" class="back-btn">&larr; Back to Shop</a>
+      <h1 style="color: var(--eerie-black); font-size: 28px; font-weight: 800; text-transform: uppercase;">Urban Lifestyle</h1>
+      <div style="width: 100px;"></div> </div>
+  </header>
+
+  <main>
+    <div class="product-details-container">
+      <div class="product-img-wrapper">
+        <img id="detail-img" src="" alt="Product Image">
+      </div>
+      <div class="product-info">
+        <h1 id="detail-title" class="product-title">Loading Product...</h1>
+        <div style="color: gold; margin-bottom: 15px; font-size: 1.2rem; letter-spacing: 2px;">★★★★★ <span style="color: var(--sonic-silver); font-size: 0.9rem;">(124 Reviews)</span></div>
+        <p id="detail-price" class="product-price">৳0.00</p>
+        
+        <div id="detail-stock" class="stock-badge">In Stock: Loading...</div>
+
+        <h4 style="color: var(--eerie-black); font-size: 1.1rem; margin-bottom: 10px;">Product Description:</h4>
+        <p id="detail-desc" class="product-desc">Loading details...</p>
+        
+        <button class="buy-btn" id="buy-now-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="payment-modal" id="payment-modal">
+    <div class="payment-content">
+      <h3>Secure Checkout</h3>
+      
+      <div class="payment-tabs">
+        <div class="pay-tab active" onclick="switchTab('bkash', this)">bKash</div>
+        <div class="pay-tab" onclick="switchTab('nagad', this)">Nagad</div>
+        <div class="pay-tab" onclick="switchTab('card', this)">Card</div>
+      </div>
+
+      <div id="payment-form-content">
+        <div class="payment-form-group">
+          <label id="account-label">bKash Account Number</label>
+          <input type="text" class="payment-input" placeholder="01XXXXXXXXX" required>
+        </div>
+        <div class="payment-form-group">
+          <label>PIN / OTP</label>
+          <input type="password" class="payment-input" placeholder="Enter PIN or OTP" required>
+        </div>
+      </div>
+
+      <div class="payment-actions">
+        <button class="btn-cancel" id="close-payment">Cancel</button>
+        <button class="btn-confirm" onclick="processPayment()">Pay <span id="checkout-amount"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   // Apply Dark Mode if enabled
+    let currentTheme = localStorage.getItem('theme') || 'dark';
+    if(currentTheme === 'dark') {
+      document.body.setAttribute('data-theme', 'dark');
+    }
+
+    // Load data from LocalStorage populated by script.js
+    document.addEventListener("DOMContentLoaded", () => {
+      const title = localStorage.getItem('selectedProductTitle') || 'Urban Lifestyle Product';
+      const price = localStorage.getItem('selectedProductPrice') || '৳0.00';
+      const imgSrc = localStorage.getItem('selectedProductImg') || './assets/images/logo/logo.svg';
+      const desc = localStorage.getItem('selectedProductDesc') || 'No description available.';
+      const stock = localStorage.getItem('selectedProductStock') || '0';
+
+      document.getElementById('detail-title').innerText = title;
+      document.getElementById('detail-price').innerText = price;
+      document.getElementById('checkout-amount').innerText = price;
+      document.getElementById('detail-img').src = imgSrc;
+      document.getElementById('detail-desc').innerText = desc;
+      
+      const stockBadge = document.getElementById('detail-stock');
+      if(parseInt(stock) > 0) {
+        stockBadge.innerText = `In Stock: ${stock} Units Available`;
+      } else {
+        stockBadge.innerText = 'Out of Stock';
+        stockBadge.classList.add('out-of-stock');
+        document.getElementById('buy-now-btn').disabled = true;
+        document.getElementById('buy-now-btn').style.background = 'var(--spanish-gray)';
+        document.getElementById('buy-now-btn').innerText = 'Sold Out';
+      }
+    });
+
+    // Payment Gateway Logic
+    document.getElementById('buy-now-btn').addEventListener('click', () => {
+      document.getElementById('payment-modal').style.display = 'flex';
+    });
+    
+    document.getElementById('close-payment').addEventListener('click', () => {
+      document.getElementById('payment-modal').style.display = 'none';
+    });
+
+    function switchTab(method, el) {
+      // Remove active class from all tabs
+      document.querySelectorAll('.pay-tab').forEach(tab => tab.classList.remove('active'));
+      el.classList.add('active'); // Add to clicked
+
+      const label = document.getElementById('account-label');
+      const formContent = document.getElementById('payment-form-content');
+
+      if(method === 'bkash') {
+        formContent.innerHTML = `
+          <div class="payment-form-group"><label>bKash Account Number</label><input type="text" class="payment-input" placeholder="01XXXXXXXXX" required></div>
+          <div class="payment-form-group"><label>bKash PIN</label><input type="password" class="payment-input" placeholder="Enter PIN" required></div>`;
+      } else if (method === 'nagad') {
+        formContent.innerHTML = `
+          <div class="payment-form-group"><label>Nagad Account Number</label><input type="text" class="payment-input" placeholder="01XXXXXXXXX" required></div>
+          <div class="payment-form-group"><label>Nagad PIN</label><input type="password" class="payment-input" placeholder="Enter PIN" required></div>`;
+      } else if (method === 'card') {
+        formContent.innerHTML = `
+          <div class="payment-form-group"><label>Card Number</label><input type="text" class="payment-input" placeholder="XXXX-XXXX-XXXX-XXXX" required></div>
+          <div style="display: flex; gap: 10px;">
+            <div class="payment-form-group" style="flex: 1;"><label>Expiry</label><input type="text" class="payment-input" placeholder="MM/YY" required></div>
+            <div class="payment-form-group" style="flex: 1;"><label>CVC</label><input type="password" class="payment-input" placeholder="123" required></div>
+          </div>`;
+      }
+    }
+
+    function processPayment() {
+      // Basic mockup logic
+      alert('Processing payment...');
+      setTimeout(() => {
+        alert('Payment Successful! Your order has been placed.');
+        document.getElementById('payment-modal').style.display = 'none';
+        window.location.href = 'index.html'; // Redirect back to home after successful purchase
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
